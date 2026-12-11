@@ -1,4 +1,4 @@
-// api/telegram.js - King Bangcats FINAL FIX DOWNLOAD
+// api/telegram.js - King Bangcats FINAL LENGKAP 120B
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(200).send('King Bangcats Active 👑');
   let update = req.body;
@@ -20,17 +20,20 @@ export default async function handler(req, res) {
     return r.json();
   }
 
+  // === AI CHAT - 120B ===
   async function askAI(prompt) {
-    try {
-      if (GROQ) {
-        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Authorization': `Bearer ${GROQ}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'llama-3.3-70b-versatile', messages: [{ role: 'system', content: 'Kamu King Bangcats, AI gaul Jawa-Indonesia, lucu, ramah, santai, jawab singkat max 3 paragraf.' }, { role: 'user', content: prompt }] }) });
+    const models = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
+    for (const m of models) {
+      try {
+        if (!GROQ) break;
+        const r = await fetch('https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Authorization': `Bearer ${GROQ}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ model: m, messages: [{ role: 'system', content: 'Kamu King Bangcats, AI gaul Jawa-Indonesia, lucu, ramah, santai, jawab singkat max 3 paragraf.' }, { role: 'user', content: prompt }] }) });
         const j = await r.json();
         if (j.choices?.[0]?.message?.content) return j.choices[0].message.content;
-      }
-    } catch(e) {}
+      } catch(e) {}
+    }
     try {
       if (GEMINI) {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Kamu King Bangcats, AI gaul Jawa. Jawab santai: ${prompt}` }] }] }) });
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Kamu King Bangcats, AI gaul Jawa. Jawab santai: ${prompt}` }] }] }) });
         const j = await r.json();
         if (j.candidates?.[0]?.content?.parts?.[0]?.text) return j.candidates[0].content.parts[0].text;
       }
@@ -38,7 +41,7 @@ export default async function handler(req, res) {
     return `Siap Bos! Koe ngomong "${prompt}" ya? 👑 KING dengerin kok! Coba ketik /king + pertanyaan mu!`;
   }
 
-  // === DOWNLOAD FIX - 6 API CADANGAN ===
+  // === DOWNLOAD ALL SOSMED ===
   async function downloadSosmed(url) {
     const isTikTok = url.includes('tiktok.com');
     const isIG = url.includes('instagram.com');
@@ -50,8 +53,7 @@ export default async function handler(req, res) {
         `https://www.tikwm.com/api/?url=${enc}`,
         `https://api.tikwm.com/api/?url=${enc}`,
         `https://api.vreden.my.id/api/download/tiktok?url=${enc}`,
-        `https://api.siputzx.my.id/api/d/tiktok?url=${enc}`,
-        `https://tikwm.com/api/?url=${enc}&hd=1`
+        `https://api.siputzx.my.id/api/d/tiktok?url=${enc}`
       ];
     } else if (isIG) {
       apis = [
@@ -67,8 +69,7 @@ export default async function handler(req, res) {
     } else {
       apis = [
         `https://www.tikwm.com/api/?url=${enc}`,
-        `https://api.vreden.my.id/api/download/tiktok?url=${enc}`,
-        `https://api.siputzx.my.id/api/d/tiktok?url=${enc}`
+        `https://api.vreden.my.id/api/download/tiktok?url=${enc}`
       ];
     }
     for (const apiUrl of apis) {
@@ -80,7 +81,6 @@ export default async function handler(req, res) {
         if (Array.isArray(j?.data?.images) && j.data.images[0]) return { photo: j.data.images[0], title: 'King Bangcats Download' };
         if (Array.isArray(j?.result) && j.result[0]?.url) return { video: j.result[0].url, title: 'King Bangcats Download' };
         const photo = j?.data?.cover || j?.result?.image || j?.data?.image;
-        if (photo && video) return { video, title: 'King Bangcats Download' };
         if (photo && isIG) return { photo, title: 'King Bangcats Download' };
       } catch(e) {}
     }
@@ -105,10 +105,10 @@ export default async function handler(req, res) {
       const chat_id = q.message.chat.id;
       const data = q.data;
       await fetch(`${API}/answerCallbackQuery`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ callback_query_id: q.id }) });
-      if (data === 'dl') await send(chat_id, `📥 <b>Download All Sosmed!</b>\n\nKirim link video ne Bos! Iso kabeh:\n\n✅ TikTok (paling lancar!)\n✅ Instagram Reels / Post\n✅ YouTube / Shorts\n✅ Facebook Video\n✅ Twitter / X\n\nLangsung kirim link e neng kene!`, menu);
+      if (data === 'dl') await send(chat_id, `📥 <b>Download All Sosmed!</b>\n\nKirim link video ne Bos! Iso kabeh:\n\n✅ TikTok\n✅ Instagram Reels / Post\n✅ YouTube / Shorts\n✅ Facebook Video\n✅ Twitter / X\n\nLangsung kirim link e neng kene!`, menu);
       if (data === 'chat') await send(chat_id, `Yuk ngobrol Bos! 👑\n\nKetik apa ae neng kene, KING bales!`, menu);
-      if (data === 'king') await send(chat_id, `Tanya KING AI Bos! 🤖\n\nKetik: <b>/king + pertanyaan mu</b>`, menu);
-      if (data === 'info') await send(chat_id, `👑 <b>King Bangcats</b>\n\nBot AI gaul Jawa-Indonesia!\n✅ Iso ngobrol\n✅ Iso jawab pertanyaan\n✅ Iso download TikTok, IG, YT, FB, X`, menu);
+      if (data === 'king') await send(chat_id, `Tanya KING AI Bos! 🤖\n\nKetik: <b>/king + pertanyaan mu</b>\nContoh: <b>/king siapa presiden Indonesia?</b>`, menu);
+      if (data === 'info') await send(chat_id, `👑 <b>King Bangcats</b>\n\nBot AI gaul Jawa-Indonesia!\n✅ Iso ngobrol (120B!)\n✅ Iso jawab pertanyaan\n✅ Iso download TikTok, IG, YT, FB, X`, menu);
       if (data === 'help') await send(chat_id, `❓ <b>Bantuan</b>\n\n/start - Menu\n/king [tanya] - Tanya AI\n<b>Download:</b> Langsung kirim link TikTok/IG/YT/FB/X!`, menu);
       return res.status(200).send('ok');
     }
@@ -131,7 +131,7 @@ export default async function handler(req, res) {
           await sendPhoto(chat_id, hasil.photo, `✅ Berhasil Bos! 👑`);
           await send(chat_id, `Wes ke-download Bos! 👑`, menu);
         } else {
-          await send(chat_id, `😭 Waduh Bos, gagal download!\n\nCoba cek:\n- Video private?\n- Link salah?\n- Coba link TikTok publik lain!\n\nDownload IG/YT kadang diblokir IG/YT, TikTok paling lancar!`, menu);
+          await send(chat_id, `😭 Waduh Bos, gagal download!\n\nCoba cek:\n- Video private?\n- Link salah?\n- Coba link TikTok publik lain!`, menu);
         }
         return res.status(200).send('ok');
       }
