@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>King Bangcats - Downloads Semua Sosmed</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,sans-serif;background:#111827;display:flex;justify-content:center;padding:12px}
+.app{width:100%;max-width:420px;background:#fff;border-radius:20px;overflow:hidden}
+header{padding:20px;text-align:center;background:#2563EB;color:#fff}
+header b{font-size:24px}header p{font-size:13px;opacity:.9;margin-top:4px}
+.content{padding:16px;display:flex;flex-direction:column;gap:12px}
+input{width:100%;border:1px solid #ddd;border-radius:12px;padding:12px;outline:none;font-size:14px}
+.card{border:1px solid #eee;border-radius:16px;padding:16px}
+.card b{font-size:16px}.card p{font-size:13px;color:#666;margin:6px 0 12px;line-height:1.5}
+.btn{width:100%;border:none;border-radius:12px;padding:12px;font-weight:700;cursor:pointer;background:#2563EB;color:#fff;font-size:14px;text-decoration:none;display:block;text-align:center}
+.btn2{background:#F1F5F9;color:#111}
+.badge{display:inline-block;background:#DCFCE7;color:#166534;font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px}
+.note{background:#FFFBEB;border:1px solid #FDE68A;padding:12px;border-radius:12px;font-size:12px;line-height:1.6;color:#92400E}
+</style>
+</head>
+<body>
+<div class="app">
+<header><b>👑 King Bangcats</b><p>Downloads Semua Sosmed 🇮🇩<br>Owner: Catur K.A</p></header>
+<div class="content">
+<div class="note">⚠️ <b>Penting:</b> Download hanya untuk video / foto milik kamu sendiri, atau yang sudah diizinkan pemiliknya. Jangan download karya orang tanpa izin ya! 🙏</div>
+<input id="link" placeholder="Paste link TikTok / IG / YT / FB / X di sini...">
+<button class="btn" onclick="cekLink()">🔍 Cek Link & Cara Download</button>
+<div id="hasil"></div>
+<div class="card"><b>🎵 TikTok</b><p>Download video TikTok milik kamu. Buka TikTok > Video kamu > ... > Simpan.</p><button class="btn btn2" onclick="buka('tiktok')">📲 Buka TikTok</button></div>
+<div class="card"><b>📸 Instagram</b><p>Download foto / Reels milik kamu. IG > Profil > Video kamu > ... > Download.</p><button class="btn btn2" onclick="buka('ig')">📲 Buka Instagram</button></div>
+<div class="card"><b>▶️ YouTube</b><p>Download video milik kamu via YouTube Studio. Untuk nonton offline, pakai YouTube Premium.</p><button class="btn btn2" onclick="buka('yt')">📲 Buka YouTube</button></div>
+<div class="card"><b>📘 Facebook</b><p>Download video milik kamu. FB > Video kamu > ... > Download.</p><button class="btn btn2" onclick="buka('fb')">📲 Buka 【entity-Facebook¦canonical_name=Facebook】</button></div>
+<div class="card"><b>🐦 X / Twitter</b><p>Download video milik kamu. X > Video kamu > ... > Download.</p><button class="btn btn2" onclick="buka('x')">📲 Buka X</button></div>
+<div class="card"><b>🎵 Musik Bebas Hak Cipta</b><p>Musik gratis, aman untuk konten kamu, tanpa kena copyright!</p><a href="https://pixabay.com/music/" target="_blank" class="btn">🎵 Buka Pixabay Music</a></div>
+<div class="card"><b>🤖 ResBot-MD</b> <span class="badge">GRATIS</span><p>Script Bot WA. Full fitur.</p><a href="https://github.com/autoresbot/resbot-md" class="btn" target="_blank">⬇️ Download ResBot</a></div>
+<div class="card"><b>👑 Owner</b><p>Catur K.A<br>IG: @bangcats.id / @__kerass<br>Seabank: 901171568613</p><button class="btn btn2" onclick="navigator.clipboard.writeText('901171568613');alert('Rekening disalin!')">📋 Salin Rekening</button></div>
+</div>
+</div>
+<script>
+function buka(p){
+  let u={tiktok:'https://www.tiktok.com/',ig:'https://www.instagram.com/',yt:'https://www.youtube.com/',fb:'https://www.facebook.com/',x:'https://x.com/'}[p];
+  window.open(u,'_blank');
+}
+function cekLink(){
+  let l=document.getElementById('link').value.trim();
+  if(!l){alert('Paste link dulu Bos!');return;}
+  let plat='Sosmed';
+  if(l.includes('tiktok')) plat='TikTok';
+  else if(l.includes('【entity-instagram¦canonical_name=Instagram】')) plat='【entity-Instagram¦canonical_name=Instagram】';
+  else if(l.includes('youtube')||l.includes('youtu.be')) plat='YouTube';
+  else if(l.includes('【entity-facebook¦canonical_name=Facebook】')||l.includes('fb.')) plat='【entity-Facebook¦canonical_name=Facebook】';
+  else if(l.includes('x.com')||l.includes('twitter')) plat='X / Twitter';
+  document.getElementById('hasil').innerHTML=`<div class="card"><b>✅ Link ${plat} Terdeteksi!</b><p>Link: ${l}<br><br><b>Cara download yang aman:</b><br>1. Buka link di aplikasi ${plat}<br>2. Kalau itu video kamu, pencet ... > Download / Simpan<br>3. Kalau video orang, minta izin dulu ke pembuatnya ya!<br><br>King Bangcats tidak menyediakan download video orang tanpa izin, biar bot tetap aman & awet! ❤️</p><button class="btn" onclick="window.open('${l}','_blank')">🔗 Buka Link</button></div>`;
+}
+</script>
+</body>
+</html>
