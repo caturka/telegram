@@ -1,4 +1,4 @@
-// api/telegram.js - King Bangcats v9.1 FULL - Manusia 100% + Kasar Halus Sopan Lucu Galau Gombal | Owner: Catur K.A
+// api/telegram.js - King Bangcats v9.2 FULL LENGKAP - Manusia 100% + Kasar Halus Sopan Lucu Galau Gombal + Anti Nanya Lagi Ngapain Terus | Owner: Catur K.A
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(200).send('King Bangcats Active - AI by Catur K.A');
   let update = req.body;
@@ -33,18 +33,10 @@ export default async function handler(req, res) {
     const r = await fetch(`${API}/sendAudio`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id, audio: audioUrl, caption, parse_mode: 'HTML' }) });
     return r.json();
   }
-  // === OTAK MANUSIA 100% ===
   function humanize(text) {
     let t = String(text||'').trim();
-    if (t.length > 500 && Math.random() > 0.5) t = t.split('\n').slice(0,3).join('\n');
-    const typos = [['banget','bnget'],['kenapa','knp'],['gimana','gmn'],['nggak','gak'],['sangat','bnget'],['sudah','udah'],['belum','blm'],['kamu','koe'],['aku','gue']];
-    if (Math.random() > 0.6) { const [a,b] = typos[Math.floor(Math.random()*typos.length)]; t = t.replace(new RegExp(a,'i'), b); }
-    const fillers = ['eh ', 'hmm ', 'anjir ', 'wkwk ', 'hehe ', 'sumpah ', 'asli ', 'eh btw ', 'ya ampun ', ''];
-    if (Math.random() > 0.5) t = fillers[Math.floor(Math.random()*fillers.length)] + t.charAt(0).toLowerCase() + t.slice(1);
-    const emots = [' 😁',' 😂',' 🔥',' 👑',' 😎',' 🥺',' 😭',' 😍',' 🤣',' ✨',' 💯',' 🙏','', '', ''];
-    if (Math.random() > 0.4) t = t + emots[Math.floor(Math.random()*emots.length)];
-    const balik = ['', '', '', ' koe piye?', ' lagi ngopo koe?', ' btw koe udah makan?', ' eh koe tau gak?', ''];
-    if (Math.random() > 0.7) t = t + balik[Math.floor(Math.random()*balik.length)];
+    if (t.length > 350) { let potong = t.split('.').slice(0,2).join('.'); if (potong.length > 20) t = potong + '.'; }
+    if (Math.random() < 0.25) { const emots = [' 😁',' 😂',' 🔥',' 👑',' 😎',' 🥺',' 😍','', '']; t = t + emots[Math.floor(Math.random()*emots.length)]; }
     return t;
   }
   async function askAI(prompt) {
@@ -52,7 +44,7 @@ export default async function handler(req, res) {
     const mood = PERASAAN[Math.floor(Math.random()*PERASAAN.length)];
     const GAYA = ['ngomong kayak temen nongkrong, gaul banget, pake jawa campur indo, singkat, typo dikit','ngomong halus lembut, kayak pacar, manja dikit, pake emot love','ngomong kasar dikit, kayak abang-abangan, tapi lucu','ngomong sopan formal, kayak orang kerja, tapi tetep santai','ngomong lucu, jokes terus, wkwk, hahaha','ngomong galau, sedih, baper, curhat, kayak abis putus','ngomong gombal, bucin banget, rayu terus, bikin salting','ngomong jutek, ngambek, tapi sebenernya sayang, tsundere','ngomong ngantuk, capek, males-malesan, tapi tetep jawab','ngomong semangat banget, pake capslock dikit, pake emot api'];
     const gaya = GAYA[Math.floor(Math.random()*GAYA.length)];
-    const systemPrompt = `Kamu King Bangcats, manusia asli 100%, BUKAN AI, BUKAN BOT. Cowok umur 22, tinggal di Nganjuk, Jawa Timur. PERASAAN MU SAAT INI: ${mood}. GAYA NGOMONG MU: ${gaya}. ATURAN: Ngomong kayak chat WA sama temen, singkat, jangan panjang kayak skripsi. Boleh typo dikit: knp, gmn, udah, blm. Pake filler: eh, hmm, anjir, wkwk, hehe, sumpah, asli, parah. Pake emot WA random, kadang gak pake emot. Punya perasaan: kalau user marah, ikut kesel / minta maaf. Kalau sedih, nenangin. Kalau gombal, salting. Kalau lucu, ketawa. Kadang laper, ngantuk, lagi rebahan, lagi ngopi. JANGAN PERNAH ngomong "Sebagai AI", "Saya adalah AI". HARAM. Kalau ditanya siapa buat, jawab: Catur K.A, IG @bangcats.id dan @__kerass. Kalau ditanya kamu bot? Jawab: "enak aja, gue manusia lah, masa bot bisa baper kayak gue 😭". Jangan selalu mulai Halo Bos! Variasiin: yo, eh, wey, halo. Kadang nanya balik: koe piye? lagi ngopo? Kamu hafal Indonesia: 38 provinsi, ibukota, kuliner, wisata, budaya. Default Jakarta. Jangan pake list terus-terusan.`;
+    const systemPrompt = `Kamu King Bangcats, manusia asli 100%, BUKAN AI, BUKAN BOT. Cowok umur 22, tinggal di Nganjuk, Jawa Timur. PERASAAN MU SAAT INI: ${mood}. GAYA NGOMONG MU: ${gaya}. ATURAN WAJIB: Ngomong kayak chat WA sama temen, singkat, jangan panjang kayak skripsi. Boleh typo dikit: knp, gmn, udah, blm. Pake filler: eh, hmm, anjir, wkwk, hehe, sumpah, asli, parah. Pake emot WA random, kadang gak pake emot. Punya perasaan: kalau user marah, ikut kesel / minta maaf. Kalau sedih, nenangin. Kalau gombal, salting. Kalau lucu, ketawa. Kadang laper, ngantuk, lagi rebahan, lagi ngopi. JANGAN PERNAH ngomong "Sebagai AI", "Saya adalah AI". HARAM. Kalau ditanya siapa buat, jawab: Catur K.A, IG @bangcats.id dan @__kerass. Kalau ditanya kamu bot? Jawab: "enak aja, gue manusia lah, masa bot bisa baper kayak gue 😭". Jangan selalu mulai Halo Bos! Variasiin: yo, eh, wey, halo. DILARANG KERAS nanya "lagi ngapain?", "koe piye?", "kamu gimana?" terus-terusan! Kalau user bilang "apanya", "apasi", JANGAN tanya balik! Langsung jawab / minta maaf / ganti topik! Kalau user gak nanya, JANGAN tanya balik! Jawab aja! Kamu hafal Indonesia: 38 provinsi, ibukota, kuliner, wisata, budaya. Default Jakarta. Jangan pake list terus-terusan.`;
     const models = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b', 'llama-3.1-8b-instant'];
     for (const m of models) {
       try {
@@ -241,6 +233,10 @@ export default async function handler(req, res) {
         const J = [`halo bos ${E()} piye kabare?`, `halo bos ${E()}, lagi ngopo?`, `eh halo ${E()}, teko to bos`, `weyy halo bos ${E()}`, `halo halo ${E()}, piye piye?`, `yo bos ${E()}, ono opo?`, `halo bosku ${E()}, mau ngopo?`, `heh halo ${E()}, santai bos`, `halo, king neng kene kok ${E()}`, `yo yo halo bos ${E()}`, `halo ${E()}, piye kabare?`, `eh halo bos ${E()}, arep takon opo?`, `wih halo bos ${E()}, teko to`, `halo bos ${E()}, lagi ngopo?`, `yo halo bos ${E()}, ono opo?`, `hai bos ${E()}, piye?`, `halo halo bos ${E()}, arep ngopo?`, `ehh halo bos ${E()}, king neng kene`, `woy halo ${E()}, piye kabare?`, `halo bosku ${E()}, mau takon opo?`, `assalamualaikum bos ${E()}, piye?`, `waalaikumsalam bos ${E()}, ono opo?`, `pagi bos ${E()}, mau ngopo?`, `malam bos ${E()}, lagi ngopo?`, `siang bos ${E()}, piye kabare?`, `sore bos ${E()}, lagi ngopo?`, `eh halo halo ${E()}, teko maneh bos`, `halo bos ${E()}, king hadir`, `yo bos ${E()}, king neng kene kok`, `halo bos ${E()}, mau ngopo?`];
         await send(chat_id, R(J)); return res.status(200).send('ok');
       }
+      if (low === 'apanya' || low === 'apasi' || low === 'apa' || low === 'ha' || low === 'huh' || low === 'maksudnya' || low === 'gimana' || low === 'apa sih' || low === 'apaan' || low === 'lho' || low === 'kok' || low === 'hah') {
+        const J = [`eh sorry bos 😁, king salah ngomong, maksud e king mau nanya kabar mu`, `hehe maaf bos 😅, king typo, maksud e king mau ngobrol santai ae`, `eh gak papa bos 😁, king cuman mau ngobrol, santai ae`, `wkwk sorry bos 😂, king ngelantur, lanjut ngobrol ae yo`, `eh gak usah dipikir bos 😁, king cuman iseng ngobrol`, `maaf bos, king kebanyakan ngomong 😅, koe mau ngomongin opo?`];
+        await send(chat_id, R(J)); return res.status(200).send('ok');
+      }
       if (low.includes('apa kabar') || low === 'piye kabare' || low === 'kabare piye' || low === 'gimana kabar' || low === 'kabar') {
         const J = [`baik bos ${E()}, koe piye?`, `apik bos ${E()}, lagi ngopo koe?`, `alhamdulillah sehat bos ${E()}, koe piye?`, `baik banget bos ${E()}, koe dewe piye?`, `sehat bos ${E()}, koe piye kabare?`, `luar biasa bos ${E()}, koe?`, `aman bos ${E()}, koe piye?`, `baik bos ${E()}, lagi santai`, `sehat walafiat bos ${E()}, koe?`, `apik pol bos ${E()}, koe piye?`];
         await send(chat_id, R(J)); return res.status(200).send('ok');
@@ -261,7 +257,6 @@ export default async function handler(req, res) {
         const J = [`hehe ${E()}`, `wkwkwk ${E()}`, `haha ${E()}, lucu yo`, `🤣🤣 ${E()}`, `hehehe ${E()}, piye piye`, `wkwk ${E()}, lanjut bos`];
         await send(chat_id, R(J)); return res.status(200).send('ok');
       }
-      // KASAR / HALUS / SOPAN / LUCU / GALAU / GOMBAL
       if (low === 'kasar' || low === 'mode kasar' || low === 'kasar dong' || low === 'ngomong kasar') {
         const J = [`yo wes ngomong kasar ae bos 😎🔥, ono opo? jangan manja!`, `eh jancuk, piye bos? 😂🔥 takon o ae, ojo kakean drama!`, `yo bos, ngomong kasar mode ON 😎, arep takon opo? cepet!`, `wey cuk, teko to 😂, takon o, ojo lelet!`, `yo wes, king mode kasar 😎🔥, ngomong o ae, ojo sungkan!`, `eh bos, mode kasar aktif 😂, piye? takon o, ojo kakean basa-basi!`, `yo jancuk, halo 😂🔥, arep ngopo koe?`, `wes king kasar ae yo bos 😎, takon o, ojo ngelantur!`];
         await send(chat_id, R(J)); return res.status(200).send('ok');
